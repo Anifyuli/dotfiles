@@ -9,3 +9,17 @@
 # WakaTime config contains the API key; never track it
 .wakatime.cfg
 .wakatime/
+
+# DMS plugins are installed by DMS. One local checkout carries an unpublished
+# patch, so the plugin tree is never source-controlled here.
+.config/dms/plugins/
+.config/dms/.firstlaunch
+.config/dms/.changelog-2.1
+
+# Runtime state written by DMS/dms-companion, not canonical configuration.
+.local/state/dms/
+.local/state/dms-companion/
+.local/state/dms-flatpak-icons
+.local/state/bluetooth/
+.local/share/themes/*/.dms-copy
+.config/gtk-3.0/*.dms-backup

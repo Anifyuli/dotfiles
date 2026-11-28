@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN" "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<policyconfig>
+  <vendor>DMS Battery Threshold Module</vendor>
+  <vendor_url>https://github.com/duxlabs-dev/dms</vendor_url>
+  <action id="dev.duxlabs.dms.battery-threshold.apply">
+    <description>Apply DMS battery charge threshold</description>
+    <message>Authentication is required to apply the battery charge threshold.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/dms-battery-threshold</annotate>
+  </action>
+</policyconfig>
