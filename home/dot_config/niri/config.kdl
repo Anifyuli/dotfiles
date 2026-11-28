@@ -138,8 +138,9 @@ overview {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
   XDG_CURRENT_DESKTOP "niri"
-  // Qt ikut tema GTK (gtk-theme dari gsettings: adw-gtk3-dark).
-  QT_QPA_PLATFORMTHEME "gtk3"
+  // Qt5/Qt6 baca warna + ikon dari qt5ct/qt6ct yang diisi DMS.
+  QT_QPA_PLATFORMTHEME "qt5ct"
+  QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
   // CSD Qt pakai plugin Adwaita, bukan bradient.
   QT_WAYLAND_DECORATION "adwaita"
 }
@@ -227,6 +228,11 @@ window-rule {
     match app-id="kitty"
     draw-border-with-background false
 }
+// Kitty dibuka maximize (bar tetap terlihat), bukan fullscreen penuh.
+window-rule {
+    match app-id="kitty"
+    open-maximized-to-edges true
+}
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     match app-id="zoom"
@@ -254,3 +260,4 @@ include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
+include optional=true "dms/windowrules.kdl"
