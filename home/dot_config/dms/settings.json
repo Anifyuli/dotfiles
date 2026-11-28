@@ -14,11 +14,6 @@
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        {
-          "id": "launcherButton",
-          "enabled": false,
-          "launcherLogoMode": "os"
-        },
         "workspaceSwitcher",
         {
           "id": "focusedWindow",
