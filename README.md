@@ -28,6 +28,9 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 - DMS: `~/.config/dms` (`settings.json`, `clsettings.json`,
   `plugin_settings.json`, `plugins.lock.json`, `firefox.css`, `themes/`)
 - Niri: `~/.config/niri/config.kdl` and `~/.config/niri/dms/*.kdl`
+- Qt5/Qt6: `~/.config/qt5ct/qt5ct.conf` and `~/.config/qt6ct/qt6ct.conf`,
+  pointed at the palettes DMS generates and using compact 9pt IBM Plex Sans /
+  BlexMono Nerd Font text
 - Mango: `~/.config/mango/dms/*.conf`
 - Supporting: `~/.config/environment.d/90-dms.conf` and
   `~/.config/xdg-desktop-portal/niri-portals.conf`
@@ -43,6 +46,12 @@ Kitty follows DMS light/dark changes automatically on Kitty 0.47+ through
 `auto_reload_config`; no watcher service or helper script is needed. Generated
 `dank-*.conf` files supply colors only — tab style is declared after the
 includes in `dot_config/kitty/kitty.conf`, so DMS rewrites cannot change it.
+
+Niri opens Kitty maximized to edges (bar stays visible) and includes the
+DMS-managed `dms/windowrules.kdl`, so DMS Settings opens floating. Qt apps read
+DMS palettes through `qt5ct`/`qt6ct` on the Niri host; Plasma hosts keep KDE's
+platform theme. DMS may rewrite `color_scheme_path` and `icon_theme` in the Qt
+configs at runtime, like it already does for DMS settings.
 
 ### Intentionally not managed
 

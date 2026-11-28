@@ -1,0 +1,8 @@
+{{- if eq .chezmoi.hostname "ThinkPad-X280" -}}
+# Niri + DMS: Qt5/Qt6 read the palettes and icons DMS writes into qt5ct/qt6ct.
+QT_QPA_PLATFORMTHEME=qt5ct
+QT_QPA_PLATFORMTHEME_QT6=qt6ct
+QT_WAYLAND_DECORATION=adwaita
+{{- else -}}
+# Plasma hosts keep KDE's platform theme; don't override it globally.
+{{- end }}

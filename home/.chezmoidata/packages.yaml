@@ -53,6 +53,9 @@ packages:
       - dux-search
       - kf6-kimageformats
       - khal
+      # Qt platform themes that read DMS-generated palettes (e.g. SiriKali).
+      - qt5ct
+      - qt6ct
       - plasma-workspace
       - kernel-cachyos
       - kernel-cachyos-core
