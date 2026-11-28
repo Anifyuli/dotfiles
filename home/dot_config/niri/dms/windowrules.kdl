@@ -7,6 +7,22 @@ window-rule {
     open-floating true
 }
 
+// @id=wr_1795877004012365916 @name=KDE Connect transfer floating
+window-rule {
+    match app-id="^org\\.kdeconnect\\.daemon$"
+    open-floating true
+    default-column-width { fixed 480; }
+    default-window-height { fixed 320; }
+}
+
+// @id=wr_1795877912365843731 @name=Dux Files picker floating
+window-rule {
+    match app-id="^dev\\.duxlabs\\.files$"
+    open-floating true
+    default-column-width { fixed 960; }
+    default-window-height { fixed 680; }
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
