@@ -32,6 +32,13 @@
         "memUsage",
         "notificationButton",
         "battery",
+        {
+          "id": "privacyIndicator",
+          "enabled": true,
+          "privacyShowMicIcon": false,
+          "privacyShowCameraIcon": false,
+          "privacyShowScreenShareIcon": false
+        },
         "controlCenterButton"
       ],
       "spacing": 4,
@@ -137,7 +144,7 @@
       "launcherEnabled": true,
       "launcherLogoMode": "os",
       "launcherLogoCustomPath": "",
-      "launcherLogoColorOverride": "",
+      "launcherLogoColorOverride": "primary",
       "launcherLogoSizeOffset": 0,
       "launcherLogoBrightness": 0.5,
       "launcherLogoContrast": 1,
@@ -196,7 +203,11 @@
     "gruvboxMulti": {
       "dark": {
         "flavor": "material-medium-dark",
-        "accent": "yellow"
+        "accent": "blue"
+      },
+      "light": {
+        "flavor": "material-medium-light",
+        "accent": "blue"
       }
     }
   },
@@ -206,8 +217,8 @@
   "batteryNotifyChargeLimit": true,
   "batteryChargeLimitNotificationType": 1,
   "iconThemePerMode": true,
-  "iconThemeDark": "Papirus-Dark",
-  "iconThemeLight": "Papirus-Light",
+  "iconThemeDark": "Papirus-Dark-Gruvbox",
+  "iconThemeLight": "Papirus-Light-Gruvbox",
   "monoFontFamily": "BlexMono Nerd Font",
   "displayFontFamily": "IBM Plex Sans",
   "avatarRing": "primary",
@@ -568,9 +579,6 @@
     },
     "dwl": {
       "cursorHideTimeout": 0
-    },
-    "mango": {
-      "cursorHideTimeout": 0
     }
   },
   "terminalPalette": "medium",
@@ -583,7 +591,6 @@
   "widgetBackgroundColor": "sc",
   "greeterPamExternallyManaged": true,
   "matugenTemplateHyprland": false,
-  "matugenTemplateMangowc": false,
   "osdPosition": 5,
   "lockPamExternallyManaged": true,
   "lockScreenVideoEnabled": false,

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Proton Mail
+Comment=Open Proton Mail in Firefox
+Exec=firefox --new-window https://mail.proton.me/
+Icon=firefox
+Terminal=false
+Categories=Network;Email;
+MimeType=x-scheme-handler/proton-inbox;

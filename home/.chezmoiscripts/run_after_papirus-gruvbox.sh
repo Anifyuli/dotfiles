@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Build Gruvbox-colored Papirus icon themes that inherit the installed themes.
+set -euo pipefail
+
+sizes=(16 22 24 32 48 64 96)
+
+# Papirus teal SVGs use these three shades; map them to Gruvbox Material blue.
+declare -A shade=(
+  [dark_0]=#1b1b1b [dark_1]=#355a58 [dark_2]=#7daea3
+  [light_0]=#f2e5bc [light_1]=#45707a [light_2]=#7daea3
+)
+
+for mode in dark light; do
+  parent="Papirus-${mode^}"
+  source_dir="/usr/share/icons/$parent"
+  target_dir="$HOME/.local/share/icons/${parent}-Gruvbox"
+  [[ -d "$source_dir" ]] || continue
+
+  mkdir -p "$target_dir"
+  {
+    printf '[Icon Theme]\n'
+    printf 'Name=%s-Gruvbox\n' "$parent"
+    printf 'Comment=%s with Gruvbox folder colors\n' "$parent"
+    printf 'Inherits=%s,hicolor\n' "$parent"
+    printf 'FollowsColorScheme=true\n'
+    dirs=""
+    for size in "${sizes[@]}"; do
+      dirs+="${dirs:+,}${size}x${size}/places"
+    done
+    printf 'Directories=%s\n' "$dirs"
+    for size in "${sizes[@]}"; do
+      printf '\n[%sx%s/places]\nSize=%s\nContext=Places\n' "$size" "$size" "$size"
+    done
+  } > "$target_dir/index.theme"
+
+  for size in "${sizes[@]}"; do
+    mkdir -p "$target_dir/${size}x${size}/places"
+    for icon in "$source_dir/48x48/places"/*; do
+      name="${icon##*/}"
+      case "$name" in
+        folder.svg|folder-*.svg|user-*.svg) ;;
+        *) continue ;;
+      esac
+
+      target="$(readlink -f "$icon" 2>/dev/null || true)"
+      [[ "$target" == */folder-blue* || "$target" == */user-blue* ]] || continue
+
+      teal_name="${target##*/}"
+      teal_name="${teal_name/blue/teal}"
+      teal_icon="$source_dir/48x48/places/$teal_name"
+      [[ -f "$teal_icon" ]] || continue
+
+      sed \
+        -e "s/#08382e/${shade[${mode}_0]}/g" \
+        -e "s/#12806a/${shade[${mode}_1]}/g" \
+        -e "s/#16a085/${shade[${mode}_2]}/g" \
+        "$teal_icon" > "$target_dir/${size}x${size}/places/$name"
+    done
+  done
+
+  gtk-update-icon-cache -qf "$target_dir" 2>/dev/null || true
+done
+
+rm -f "$HOME/.cache/icon-cache.kcache" "/var/tmp/kdecache-$(id -un)/icon-cache.kcache" 2>/dev/null || true
