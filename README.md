@@ -25,8 +25,8 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 
 ### Desktop and session configs
 
-- DMS: `~/.config/dms` (`settings.json`, `plugin_settings.json`,
-  `plugins.lock.json`, `firefox.css`, `themes/`)
+- DMS: `~/.config/dms` (`settings.json`, `clsettings.json`,
+  `plugin_settings.json`, `plugins.lock.json`, `firefox.css`, `themes/`)
 - Niri: `~/.config/niri/config.kdl` and `~/.config/niri/dms/*.kdl`
 - Mango: `~/.config/mango/dms/*.conf`
 - Supporting: `~/.config/environment.d/90-dms.conf` and
@@ -66,7 +66,7 @@ hosts get only the common configuration and no host-only packages/repos.
 | Host-only Copr repos | `gowall`, `thinkpad-l15g2a-suspend-fix`, TKG kernel | CachyOS kernel, `python-validity`, `ungoogled-chromium`, `audinux` |
 | Host-only DNF repos | `google-cloud-sdk`, `k6-io` | `fedora-multimedia`, `mocktail`, `protonvpn-stable`, `virtio-win` |
 | DNF repo overrides | none | MEGAsync priority `10`; `fedora-multimedia` excludes `akmod-v4l2loopback` |
-| Extra packages | Docker CE, nginx, PostgreSQL, Android Studio, k6 | VS Code, `cava`, `kf6-kimageformats`, `plasma-workspace` (DMS doctor) |
+| Extra packages | Docker CE, nginx, PostgreSQL, Android Studio, k6 | VS Code, `cava`, `dux-search`, `kf6-kimageformats`, `khal`, `plasma-workspace` (DMS doctor) |
 | Extra Mise tools | `claude-code`, `firebase`, `flutter`, `gradle`, Java 21, `phpactor`, Go security tools, `golangci-lint`, `locust`, `frida-tools`, `objection`, `sqlmap`, `trivy`, `ngrok`; Docker bootstrap hook | none |
 | Fish environment | `ANDROID_HOME`, `ANDROID_AVD_HOME`, `ANDROID_SDK_ROOT`, SDK tool paths | none |
 | SSH | `myvps` only | also Sirojulanam server and `gitlab-sirojulanam` (IP/port prompted once) |

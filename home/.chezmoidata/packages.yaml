@@ -47,10 +47,12 @@ packages:
       - kernel-tkg-zen2-preempt:kernel-devel
       - kernel-tkg-zen2-preempt:kernel-modules-extra
     ThinkPad-X280:
-      # DMS doctor recommendations: image formats, audio visualizer, and the
-      # plasma-applications.menu needed by KDE apps under niri.
+      # DMS doctor: image formats, audio visualizer, KDE menu, calendar events,
+      # and indexed launcher file search.
       - cava
+      - dux-search
       - kf6-kimageformats
+      - khal
       - plasma-workspace
       - kernel-cachyos
       - kernel-cachyos-core
