@@ -16,7 +16,7 @@
       "leftWidgets": [
         {
           "id": "launcherButton",
-          "enabled": true,
+          "enabled": false,
           "launcherLogoMode": "os"
         },
         "workspaceSwitcher",
