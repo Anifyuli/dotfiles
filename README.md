@@ -39,6 +39,9 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 DMS/Niri files are shared rather than host-gated. They are installed on every
 host but consumed only where that session runs (currently ThinkPad-X280).
 
+Kitty follows DMS light/dark changes automatically on Kitty 0.47+ through
+`auto_reload_config`; no watcher service or helper script is needed.
+
 ### Intentionally not managed
 
 - `~/.config/dms/plugins/` — installed by DMS; one local checkout carries an
