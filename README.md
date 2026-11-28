@@ -34,7 +34,10 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 - Supporting: `~/.config/environment.d/90-dms.conf` and
   `~/.config/xdg-desktop-portal/niri-portals.conf`
 - systemd user overrides: `dms.service.d/override.conf` and
-  `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`
+  `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`. The DMS
+  override sets `DMS_DANKBAR_LAYER=bottom` on Niri so app pop-up menus can draw
+  over the bar; maximized windows still respect the bar's reserved area, while
+  fullscreen windows hide it.
 - `~/.local/share/dms-battery-threshold` (deprecated helper module, kept for
   reference; superseded by `dms-companion`)
 

@@ -23,7 +23,12 @@
       ],
       "centerWidgets": [
         "music",
-        "clock",
+        {
+          "id": "clock",
+          "enabled": true,
+          "clockDateOrder": "dateFirst",
+          "clockNotificationBadge": false
+        },
         "weather"
       ],
       "rightWidgets": [
@@ -637,5 +642,8 @@
     }
   },
   "useFahrenheit": false,
-  "lockScreenShowWeather": true
+  "lockScreenShowWeather": true,
+  "firstDayOfWeek": 0,
+  "calendarBackend": "dankcal",
+  "centeringMode": "index"
 }

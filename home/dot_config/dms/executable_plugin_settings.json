@@ -4,5 +4,8 @@
     "selectedDeviceId": "0a0f996f5b65409e800843fff0bbedce",
     "preferredDeviceId": "0a0f996f5b65409e800843fff0bbedce",
     "deviceTypeMap": "{\"9898db2f88d348d793b6f4b50589c388\":\"laptop\"}"
+  },
+  "cpuThermalIndicator": {
+    "enabled": true
   }
 }

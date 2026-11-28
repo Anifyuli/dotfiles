@@ -1,6 +1,10 @@
 {
   "lockfileVersion": 1,
   "plugins": {
+    "cpuThermalIndicator": {
+      "repo": "https://github.com/zhtlancer/dms-cpu-thermal-indicator.git",
+      "commit": "261457e37c40c9560a4649c4bd92715c315683ad"
+    },
     "dankKDEConnect": {
       "repo": "https://github.com/duxlabs-dev/dux-plugins",
       "path": "DankKDEConnect",

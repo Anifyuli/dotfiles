@@ -143,6 +143,8 @@ environment {
   QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
   // CSD Qt pakai plugin Adwaita, bukan bradient.
   QT_WAYLAND_DECORATION "adwaita"
+  // LO harus native Wayland: xwayland-satellite salah menempatkan menu panjang.
+  SAL_USE_VCLPLUGIN "gtk3"
 }
 hotkey-overlay {
     skip-at-startup
