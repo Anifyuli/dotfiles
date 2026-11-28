@@ -233,6 +233,23 @@ window-rule {
     match app-id="kitty"
     open-maximized-to-edges true
 }
+// Panel systray MEGA/WARP: dropdown floating ringkas di kanan atas, dekat tray.
+// Judul eksplisit menjaga jendela MEGA lain tetap tile.
+window-rule {
+    match app-id="MEGAsync" title="^MEGAsync$"
+    open-floating true
+    default-column-width { fixed 480; }
+    default-window-height { fixed 420; }
+    default-floating-position x=0 y=0 relative-to="top-right"
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+window-rule {
+    match app-id="warp-taskbar" title="^Cloudflare One Client$"
+    open-floating true
+    default-window-height { fixed 700; }
+    default-floating-position x=0 y=15 relative-to="top"
+}
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     match app-id="zoom"
