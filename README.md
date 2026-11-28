@@ -53,6 +53,12 @@ DMS palettes through `qt5ct`/`qt6ct` on the Niri host; Plasma hosts keep KDE's
 platform theme. DMS may rewrite `color_scheme_path` and `icon_theme` in the Qt
 configs at runtime, like it already does for DMS settings.
 
+On ThinkPad-X280, `plasma-polkit-agent.service` is masked so root authorization
+prompts use DMS's native polkit agent; Plasma hosts keep KDE's agent. SiriKali's
+own volume-password dialog stays app-owned but follows DMS palette and font via
+`qt6ct`. New Niri-spawned apps already get the Qt environment; a re-login makes
+shell-launched apps inherit it too.
+
 ### Intentionally not managed
 
 - `~/.config/dms/plugins/` — installed by DMS; one local checkout carries an
