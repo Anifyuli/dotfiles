@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Btrfs Assistant
 Comment=Change system settings
-Exec=env -u QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE=Fusion btrfs-assistant-launcher
+Exec=/home/anifyuli/.local/bin/btrfs-assistant-themed.sh
 Terminal=false
 Type=Application
 Icon=btrfs-assistant

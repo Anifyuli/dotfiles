@@ -67,10 +67,11 @@ folder stay legible. DMS wallpaper uses the imported material presets
 `Gruvbox Siang Madu` (light) and `Gruvbox Malam Amber` (dark) from
 `~/Pictures/Wallpapers/Gruvbox/*.json`; the PNG wallpaper is not used.
 
-The user-level `btrfs-assistant.desktop` override clears the stale `gtk3` Qt
-platform theme and forces Fusion, so BTRFS Assistant keeps compact widgets.
-System-wide overrides under `/usr/local/share/applications` are intentionally
-not used.
+The user-level `btrfs-assistant.desktop` override launches
+`btrfs-assistant-themed.sh`, which re-injects `HOME` and the Qt6 platform theme
+through `pkexec`. That makes the root BTRFS Assistant GUI read the same qt6ct
+palette, icons, font, and Fusion style as SiriKali. System-wide overrides under
+`/usr/local/share/applications` are intentionally not used.
 
 On ThinkPad-X280, `plasma-polkit-agent.service` is masked so root authorization
 prompts use DMS's native polkit agent; Plasma hosts keep KDE's agent. SiriKali's
