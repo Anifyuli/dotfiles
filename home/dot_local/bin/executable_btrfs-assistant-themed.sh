@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Keep BTRFS Assistant's root GUI on the same Qt6 theme as user-launched apps.
-# pkexec drops Qt env vars, so re-inject them after privilege escalation.
+# Launch BTRFS Assistant with a root-owned Qt6 theme, never the user's qt6ct.
 set -euo pipefail
 
 args=()
@@ -17,8 +16,20 @@ else
 fi
 args+=(--platformtheme=qt6ct --style-override=Fusion)
 
+# Select one of two static, root-owned configs. Untrusted output falls back to light.
+mode=light
+if command -v dms >/dev/null 2>&1; then
+  case "$(dms ipc call theme getMode 2>/dev/null || true)" in
+    dark) mode=dark ;;
+    light) mode=light ;;
+  esac
+fi
+config_root="/etc/btrfs-assistant-qt6/$mode"
+[[ -f "$config_root/qt6ct/qt6ct.conf" ]] || config_root=/etc/btrfs-assistant-qt6/light
+
 exec pkexec env \
-  HOME="$HOME" \
+  HOME=/root \
+  XDG_CONFIG_HOME="$config_root" \
   QT_QPA_PLATFORMTHEME=qt6ct \
   QT_QPA_PLATFORMTHEME_QT6=qt6ct \
   QT_STYLE_OVERRIDE=Fusion \

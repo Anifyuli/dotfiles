@@ -3,6 +3,7 @@
 set -euo pipefail
 
 sizes=(16 22 24 32 48 64 96)
+icon_root="${PAPIRUS_GRUVBOX_ICON_ROOT:-$HOME/.local/share/icons}"
 
 # Papirus teal SVGs use these three shades; map them to Gruvbox Material blue.
 declare -A shade=(
@@ -13,7 +14,7 @@ declare -A shade=(
 for mode in dark light; do
   parent="Papirus-${mode^}"
   source_dir="/usr/share/icons/$parent"
-  target_dir="$HOME/.local/share/icons/${parent}-Gruvbox"
+  target_dir="$icon_root/${parent}-Gruvbox"
   [[ -d "$source_dir" ]] || continue
 
   mkdir -p "$target_dir"
@@ -61,4 +62,5 @@ for mode in dark light; do
   gtk-update-icon-cache -qf "$target_dir" 2>/dev/null || true
 done
 
-rm -f "$HOME/.cache/icon-cache.kcache" "/var/tmp/kdecache-$(id -un)/icon-cache.kcache" 2>/dev/null || true
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
+rm -f "$cache_dir/icon-cache.kcache" "/var/tmp/kdecache-$(id -un)/icon-cache.kcache" 2>/dev/null || true

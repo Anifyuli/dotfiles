@@ -68,10 +68,19 @@ folder stay legible. DMS wallpaper uses the imported material presets
 `~/Pictures/Wallpapers/Gruvbox/*.json`; the PNG wallpaper is not used.
 
 The user-level `btrfs-assistant.desktop` override launches
-`btrfs-assistant-themed.sh`, which re-injects `HOME` and the Qt6 platform theme
-through `pkexec`. That makes the root BTRFS Assistant GUI read the same qt6ct
-palette, icons, font, and Fusion style as SiriKali. System-wide overrides under
-`/usr/local/share/applications` are intentionally not used.
+`btrfs-assistant-themed.sh`. It selects a static, root-owned qt6ct config under
+`/etc/btrfs-assistant-qt6/{light,dark}` and passes `HOME=/root` through
+`pkexec`, so the root GUI never reads a user-writable Qt config. Light and dark
+palettes, fonts, and Papirus Gruvbox icons are identical for every user; only
+the mode picker follows the invoking session's DMS mode. Install them once with
+`sudo ~/.local/bin/install-btrfs-assistant-root-theme.sh` after `chezmoi apply`.
+System-wide desktop overrides under `/usr/local/share/applications` are
+intentionally not used.
+
+QDiskInfo does not need this: its GUI runs as the invoking user (`Exec=QDiskInfo`)
+and only spawns `pkexec smartctl` for privileged reads/self-tests, so it already
+reads the user's qt6ct theme. BTRFS Assistant instead runs its whole GUI under
+`pkexec`, which drops the Qt environment.
 
 On ThinkPad-X280, `plasma-polkit-agent.service` is masked so root authorization
 prompts use DMS's native polkit agent; Plasma hosts keep KDE's agent. SiriKali's
