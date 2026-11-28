@@ -40,7 +40,9 @@ DMS/Niri files are shared rather than host-gated. They are installed on every
 host but consumed only where that session runs (currently ThinkPad-X280).
 
 Kitty follows DMS light/dark changes automatically on Kitty 0.47+ through
-`auto_reload_config`; no watcher service or helper script is needed.
+`auto_reload_config`; no watcher service or helper script is needed. Generated
+`dank-*.conf` files supply colors only — tab style is declared after the
+includes in `dot_config/kitty/kitty.conf`, so DMS rewrites cannot change it.
 
 ### Intentionally not managed
 
@@ -64,7 +66,7 @@ hosts get only the common configuration and no host-only packages/repos.
 | Host-only Copr repos | `gowall`, `thinkpad-l15g2a-suspend-fix`, TKG kernel | CachyOS kernel, `python-validity`, `ungoogled-chromium`, `audinux` |
 | Host-only DNF repos | `google-cloud-sdk`, `k6-io` | `fedora-multimedia`, `mocktail`, `protonvpn-stable`, `virtio-win` |
 | DNF repo overrides | none | MEGAsync priority `10`; `fedora-multimedia` excludes `akmod-v4l2loopback` |
-| Extra packages | Docker CE, nginx, PostgreSQL, Android Studio, k6 | VS Code |
+| Extra packages | Docker CE, nginx, PostgreSQL, Android Studio, k6 | VS Code, `cava`, `kf6-kimageformats`, `plasma-workspace` (DMS doctor) |
 | Extra Mise tools | `claude-code`, `firebase`, `flutter`, `gradle`, Java 21, `phpactor`, Go security tools, `golangci-lint`, `locust`, `frida-tools`, `objection`, `sqlmap`, `trivy`, `ngrok`; Docker bootstrap hook | none |
 | Fish environment | `ANDROID_HOME`, `ANDROID_AVD_HOME`, `ANDROID_SDK_ROOT`, SDK tool paths | none |
 | SSH | `myvps` only | also Sirojulanam server and `gitlab-sirojulanam` (IP/port prompted once) |
