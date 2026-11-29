@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 //@ pragma Env QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+//@ pragma IgnoreSystemSettings
 
 import QtQuick
 import Quickshell
@@ -22,7 +23,7 @@ ShellRoot {
         }
 
         visible: true
-        color: "#181818"
+        color: "#000000"
 
         WlrLayershell.layer: WlrLayershell.Overlay
         WlrLayershell.exclusiveZone: -1
@@ -73,13 +74,27 @@ ShellRoot {
                 }
             }
 
-            Text {
+            Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: root.dmsVersion ? `Dux Modular Shell ${root.dmsVersion}` : "Dux Modular Shell"
-                color: "#ebdbb2"
-                font.family: "IBM Plex Sans"
-                font.pixelSize: 14
-                renderType: Text.NativeRendering
+                spacing: 5
+
+                Text {
+                    text: "Dux Modular Shell"
+                    color: "#ebdbb2"
+                    font.family: "IBM Plex Sans"
+                    font.pixelSize: 14
+                    font.weight: Font.DemiBold
+                    renderType: Text.NativeRendering
+                }
+
+                Text {
+                    text: root.dmsVersion
+                    color: "#ebdbb2"
+                    font.family: "IBM Plex Sans"
+                    font.pixelSize: 14
+                    font.weight: Font.Normal
+                    renderType: Text.NativeRendering
+                }
             }
         }
     }
