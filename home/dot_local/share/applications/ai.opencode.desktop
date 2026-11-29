@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=OpenCode
-Comment=OpenCode TUI in Kitty
-Exec=kitty -e /home/anifyuli/.local/share/mise/shims/opencode
-Icon=kitty
-Terminal=false
-Categories=Development;IDE;
-MimeType=x-scheme-handler/opencode;
