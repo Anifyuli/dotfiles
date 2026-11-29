@@ -13,6 +13,7 @@
 {{ if ne .chezmoi.hostname "ThinkPad-X280" }}
 # Niri-only theming: DMS-owned GTK4 colors and Kvantum palette-driven Qt style.
 .config/systemd/user/app-*@autostart.service.d/
+.config/gtk-3.0/gtk.css
 .config/gtk-4.0/gtk.css
 .config/Kvantum/
 .config/qt5ct/qt5ct.conf
