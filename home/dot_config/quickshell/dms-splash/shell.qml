@@ -29,21 +29,21 @@ ShellRoot {
         WlrLayershell.exclusiveZone: -1
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-        Image {
-            id: fedoraLogo
-            anchors.centerIn: parent
-            source: "file:///usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png"
-            width: 128
-            height: 128
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-        }
-
         Column {
             anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 32
-            spacing: 8
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: -24
+            spacing: 12
+
+            Image {
+                id: fedoraLogo
+                anchors.horizontalCenter: parent.horizontalCenter
+                source: "file:///usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png"
+                width: 128
+                height: 128
+                fillMode: Image.PreserveAspectFit
+                smooth: true
+            }
 
             Canvas {
                 id: spinner
@@ -61,17 +61,34 @@ ShellRoot {
 
                     ctx.lineWidth = 4;
                     ctx.lineCap = "round";
-                    ctx.strokeStyle = "#3f5660";
+                    ctx.strokeStyle = "rgba(255,255,255,0.25)";
                     ctx.beginPath();
                     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
                     ctx.stroke();
 
-                    ctx.strokeStyle = "#83a598";
+                    ctx.strokeStyle = "#ffffff";
                     ctx.beginPath();
                     ctx.arc(cx, cy, radius, root.angle * Math.PI / 180,
                         (root.angle + 235) * Math.PI / 180);
                     ctx.stroke();
                 }
+            }
+        }
+
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 32
+            spacing: 8
+
+            Image {
+                id: duxLogo
+                anchors.horizontalCenter: parent.horizontalCenter
+                source: "file:///usr/share/quickshell/dms/assets/danklogo.svg"
+                width: 48
+                height: 48
+                fillMode: Image.PreserveAspectFit
+                smooth: true
             }
 
             Column {

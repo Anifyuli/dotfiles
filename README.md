@@ -44,8 +44,9 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
   fully opaque while revealed over a fullscreen app; the bar background keeps
   its configured transparency.
 - DMS loading splash: `~/.config/quickshell/dms-splash/shell.qml` plus
-  `dms-splash.service`, a Quickshell overlay with the Fedora logo, DMS version,
-  and a Plasma-style spinner until DMS answers IPC, with a 60s safety timeout.
+  `dms-splash.service`, a Quickshell overlay with the original-color Fedora logo,
+  a white spinner below it, and the original-color Dux logo above the DMS text,
+  until DMS answers IPC, with a 60s safety timeout.
 - `~/.local/share/dms-battery-threshold` (deprecated helper module, kept for
   reference; superseded by `dms-companion`)
 
