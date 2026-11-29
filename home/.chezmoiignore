@@ -11,8 +11,8 @@
 .wakatime/
 
 {{ if ne .chezmoi.hostname "ThinkPad-X280" }}
-# Plasma hosts keep KDE's polkit agent; only Niri uses DMS's native one.
-.config/systemd/user/plasma-polkit-agent.service
+# Niri has no KDE session services; DMS owns the SNI watcher and autostart ordering.
+.config/systemd/user/app-*@autostart.service.d/
 {{ end }}
 
 # DMS plugins are installed by DMS. One local checkout carries an unpublished
