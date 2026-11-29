@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build a user-level DMS shell dir with plain-text keycap labels.
-# Everything mirrors the installed shell except Common/KeyUtils.js.
+# Build a user-level DMS shell dir with plain-text keycap labels and a
+# fullscreen-reveal widget-pill tweak.
+# Everything mirrors the installed shell except Common/KeyUtils.js and
+# Modules/DBar/DBarBody.qml.
 
 pkg_dir="${DMS_SHELL_PACKAGE_DIR:-/usr/share/quickshell/dms}"
 shell_dir="$HOME/.local/share/dms-shell/plain-keys"
@@ -15,7 +17,7 @@ fi
 mkdir -p "$shell_dir/Common"
 
 while IFS= read -r name; do
-    [[ "$name" == "Common" ]] && continue
+    [[ "$name" == "Common" || "$name" == "Modules" ]] && continue
     rm -rf -- "$shell_dir/$name"
     ln -s -- "$pkg_dir/$name" "$shell_dir/$name"
 done < <(find "$pkg_dir" -mindepth 1 -maxdepth 1 -printf '%f\n')
@@ -25,6 +27,20 @@ while IFS= read -r name; do
     rm -rf -- "$shell_dir/Common/$name"
     ln -s -- "$pkg_dir/Common/$name" "$shell_dir/Common/$name"
 done < <(find "$pkg_dir/Common" -mindepth 1 -maxdepth 1 -printf '%f\n')
+
+rm -rf -- "$shell_dir/Modules"
+mkdir -p "$shell_dir/Modules/DBar"
+while IFS= read -r name; do
+    [[ "$name" == "DBar" ]] && continue
+    rm -rf -- "$shell_dir/Modules/$name"
+    ln -s -- "$pkg_dir/Modules/$name" "$shell_dir/Modules/$name"
+done < <(find "$pkg_dir/Modules" -mindepth 1 -maxdepth 1 -printf '%f\n')
+
+while IFS= read -r name; do
+    [[ "$name" == "DBarBody.qml" ]] && continue
+    rm -rf -- "$shell_dir/Modules/DBar/$name"
+    ln -s -- "$pkg_dir/Modules/DBar/$name" "$shell_dir/Modules/DBar/$name"
+done < <(find "$pkg_dir/Modules/DBar" -mindepth 1 -maxdepth 1 -printf '%f\n')
 
 python3 - "$pkg_dir/Common/KeyUtils.js" "$shell_dir/Common/KeyUtils.js" <<'PY'
 import re
@@ -167,8 +183,57 @@ with open(dst, "w", encoding="utf-8") as f:
     f.write(new)
 PY
 
+rm -rf -- "$shell_dir/Modules/DBar/DBarBody.qml"
+python3 - "$pkg_dir/Modules/DBar/DBarBody.qml" "$shell_dir/Modules/DBar/DBarBody.qml" <<'PY'
+import sys
+
+src, dst = sys.argv[1:3]
+with open(src, encoding="utf-8") as f:
+    text = f.read()
+
+def replace_once(label, old, new):
+    global text
+    if text.count(old) != 1:
+        raise SystemExit(f"could not patch {label}")
+    text = text.replace(old, new)
+
+replace_once(
+    "DBarBody effective config",
+    "        readonly property bool ipcReveal: !!SettingsData.barIpcRevealStates[barConfig?.id ?? \"\"]\n",
+    """        readonly property bool ipcReveal: !!SettingsData.barIpcRevealStates[barConfig?.id ?? ""]
+
+        // Keep the configured bar background; solid only the widget pills during fullscreen reveal.
+        readonly property var effectiveBarConfig: barWindow.fullscreenAutoHide && topBarCore.reveal
+            ? Object.assign({}, barConfig, { widgetTransparency: 1.0 })
+            : barConfig
+""",
+)
+
+replace_once(
+    "DBarContent config",
+    """                    DBarContent {
+                        id: topBarContent
+                        barWindow: barWindow
+                        rootWindow: barWindow.rootWindow
+                        barConfig: barWindow.barConfig
+""",
+    """                    DBarContent {
+                        id: topBarContent
+                        barWindow: barWindow
+                        rootWindow: barWindow.rootWindow
+                        barConfig: topBarCore.effectiveBarConfig
+""",
+)
+
+with open(dst, "w", encoding="utf-8") as f:
+    f.write(text)
+PY
+
 hash_file="$shell_dir/.plain-keycaps.sha256"
-new_hash="$(sha256sum "$shell_dir/Common/KeyUtils.js" | cut -d' ' -f1)"
+new_hash="$({
+    sha256sum "$shell_dir/Common/KeyUtils.js"
+    sha256sum "$shell_dir/Modules/DBar/DBarBody.qml"
+} | sha256sum | cut -d' ' -f1)"
 changed=0
 if [[ ! -f "$hash_file" ]] || [[ "$(cat "$hash_file")" != "$new_hash" ]]; then
     changed=1

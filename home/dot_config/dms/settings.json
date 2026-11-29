@@ -89,8 +89,8 @@
       "popupGapsAuto": true,
       "popupGapsManual": 4,
       "maximizeDetection": true,
-      "useOverlayLayer": false,
-      "hideOnFullscreen": false,
+      "useOverlayLayer": true,
+      "hideOnFullscreen": true,
       "scrollEnabled": true,
       "scrollXBehavior": "focusWindow",
       "scrollYBehavior": "workspace",
@@ -129,7 +129,7 @@
       "itemSpacing": 8,
       "margin": 8,
       "bottomGap": 0,
-      "transparency": 0.3,
+      "transparency": 0.6,
       "followInterfaceStyle": false,
       "autoHide": false,
       "smartAutoHide": true,
@@ -645,5 +645,6 @@
   "lockScreenShowWeather": true,
   "firstDayOfWeek": 0,
   "calendarBackend": "dankcal",
-  "centeringMode": "index"
+  "centeringMode": "index",
+  "density": "comfortable"
 }

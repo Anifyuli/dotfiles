@@ -35,9 +35,14 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
   `~/.config/xdg-desktop-portal/niri-portals.conf`
 - systemd user overrides: `dms.service.d/override.conf` and
   `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`. The DMS
-  override sets `DMS_DANKBAR_LAYER=bottom` on Niri so app pop-up menus can draw
-  over the bar; maximized windows still respect the bar's reserved area, while
-  fullscreen windows hide it.
+  override leaves the bar layer unset, so DMS settings own it. The main bar uses
+  `useOverlayLayer: true` with `hideOnFullscreen: true`: it slides away over
+  fullscreen apps and reveals on pointer-at-top. App pop-up menus now stay below
+  the bar while it is revealed.
+- DMS shell override: `~/.local/share/dms-shell/plain-keys` mirrors the installed
+  shell with plain keycap labels and patches `DBarBody.qml` so widget pills go
+  fully opaque while revealed over a fullscreen app; the bar background keeps
+  its configured transparency.
 - DMS loading splash: `~/.config/quickshell/dms-splash/shell.qml` plus
   `dms-splash.service`, a Quickshell overlay with the Fedora logo, DMS version,
   and a Plasma-style spinner until DMS answers IPC, with a 60s safety timeout.
