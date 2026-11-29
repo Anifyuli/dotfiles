@@ -1,8 +1,8 @@
 [Unit]
 Description=DMS loading splash
 PartOf=graphical-session.target
-After=graphical-session.target
-Before=dms.service
+After=graphical-session-pre.target niri.service
+Before=graphical-session.target dms.service
 Wants=dms.service
 
 [Service]

@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 //@ pragma Env QT_WAYLAND_DISABLE_WINDOWDECORATION=1
-//@ pragma UseQApplication
 
 import QtQuick
 import Quickshell
@@ -29,25 +28,27 @@ ShellRoot {
         WlrLayershell.exclusiveZone: -1
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-        Column {
+        Image {
+            id: fedoraLogo
             anchors.centerIn: parent
-            spacing: 12
+            source: "file:///usr/share/icons/hicolor/96x96/apps/fedora-logo-icon.png"
+            width: 128
+            height: 128
+            fillMode: Image.PreserveAspectFit
+            smooth: true
+        }
 
-            Image {
-                id: fedoraLogo
-                anchors.horizontalCenter: parent.horizontalCenter
-                source: "file:///usr/share/icons/hicolor/96x96/apps/fedora-logo-icon.png"
-                width: 96
-                height: 96
-                fillMode: Image.PreserveAspectFit
-                smooth: true
-            }
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 32
+            spacing: 8
 
             Canvas {
                 id: spinner
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: 48
-                height: 48
+                width: 32
+                height: 32
                 antialiasing: true
 
                 onPaint: {
@@ -55,9 +56,9 @@ ShellRoot {
                     ctx.reset();
                     const cx = width / 2;
                     const cy = height / 2;
-                    const radius = cx - 7;
+                    const radius = cx - 5;
 
-                    ctx.lineWidth = 6;
+                    ctx.lineWidth = 4;
                     ctx.lineCap = "round";
                     ctx.strokeStyle = "#3f5660";
                     ctx.beginPath();
