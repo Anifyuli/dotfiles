@@ -11,13 +11,14 @@
 .wakatime/
 
 {{ if ne .chezmoi.hostname "ThinkPad-X280" }}
-# Niri-only theming: DMS-owned GTK4 colors and Kvantum palette-driven Qt style.
+# Niri-only theming: DMS colors, Qt style, and KDE app menu under non-Plasma.
 .config/systemd/user/app-*@autostart.service.d/
 .config/gtk-3.0/gtk.css
 .config/gtk-4.0/gtk.css
 .config/Kvantum/
 .config/qt5ct/qt5ct.conf
 .config/qt6ct/qt6ct.conf
+.config/menus/plasma-applications.menu
 {{ end }}
 
 # DMS plugins are installed by DMS. One local checkout carries an unpublished
