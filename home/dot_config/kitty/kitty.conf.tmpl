@@ -31,6 +31,12 @@ cursor_trail_start_threshold 2
 include dank-tabs.conf
 include dank-theme.conf
 
+{{ if eq .chezmoi.hostname "ThinkPad-X280" -}}
+# Let DMS own the tab look: powerline, Gruvbox colors, bold active tab, and
+# titles truncated to 30 chars with an index. Just raise the bar and grow it.
+tab_bar_edge              top
+tab_bar_margin_height     4.0 2.0
+{{ else -}}
 tab_bar_style             powerline
 tab_powerline_style       slanted
 tab_bar_edge              bottom
@@ -42,6 +48,7 @@ tab_separator             " "
 tab_activity_symbol       "◆  "
 tab_title_template        "{bell_symbol}{activity_symbol}{title}"
 active_tab_title_template "{bell_symbol}{activity_symbol}{title}"
+{{- end }}
 
 bell_on_tab "󰂚 "
 
