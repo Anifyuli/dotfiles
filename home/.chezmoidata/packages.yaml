@@ -14,6 +14,7 @@ packages:
       - anifyuliansyah/thinkpad-l15g2a-suspend-fix
       - whitehara/kernel-tkg-zen2-preempt
     ThinkPad-X280:
+      - anifyuliansyah/dms-companion
       - bieszczaders/kernel-cachyos
       - sneexy/python-validity
       - whitehara/kernel-cachyos-preempt
@@ -50,6 +51,7 @@ packages:
       # DMS doctor: image formats, audio visualizer, KDE menu, calendar events,
       # and indexed launcher file search.
       - cava
+      - dms-companion
       - dux-search
       - kf6-kimageformats
       - khal
