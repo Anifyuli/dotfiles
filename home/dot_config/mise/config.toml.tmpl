@@ -16,7 +16,8 @@ run = [
 "flatpak:cc.arduino.IDE2"   = "latest"
 "flatpak:com.dbxio.dbx"     = "latest"
 
-# PHP stack (Remi; stream per host: L15G2a=remi-8.3, else remi-7.4)
+{{ if eq .chezmoi.hostname "ThinkPad-L15G2a" }}
+# PHP stack (remi-8.3)
 "dnf:composer"              = "latest"
 "dnf:php"                   = "latest"
 "dnf:php-cli"               = "latest"
@@ -31,7 +32,6 @@ run = [
 "dnf:php-opcache"           = "latest"
 "dnf:php-sodium"            = "latest"
 
-{{ if eq .chezmoi.hostname "ThinkPad-L15G2a" }}
 # Docker
 "dnf:containerd.io"         = "latest"
 "dnf:docker-buildx-plugin"  = "latest"
@@ -132,4 +132,3 @@ trivy = "latest"
 experimental = true
 node.corepack = true
 npm.package_manager = "npm"
-disable_tools = ["php"]

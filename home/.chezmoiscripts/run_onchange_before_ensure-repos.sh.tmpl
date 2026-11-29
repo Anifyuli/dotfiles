@@ -153,8 +153,6 @@ ensure_docker_ce
 
 {{ if eq .chezmoi.hostname "ThinkPad-L15G2a" }}
 ensure_remi_module remi-8.3
-{{ else }}
-ensure_remi_module remi-7.4
 {{ end }}
 
 {{ if eq .chezmoi.hostname "ThinkPad-X280" }}

@@ -109,7 +109,7 @@ hosts get only the common configuration and no host-only packages/repos.
 | --- | --- | --- |
 | Role | Development / web / Android / Docker workstation | Daily Niri + DMS desktop |
 | Kernel | TKG zen2 preempt (`kernel-tkg-zen2-preempt`) | CachyOS preempt (`kernel-cachyos`, `kernel-cachyos-preempt`, addons) |
-| Remi PHP stream | `remi-8.3` | `remi-7.4` |
+| Remi PHP stream | `remi-8.3` | none (native Fedora PHP 8.5) |
 | Host-only Copr repos | `gowall`, `thinkpad-l15g2a-suspend-fix`, TKG kernel | CachyOS kernel, `python-validity`, `ungoogled-chromium`, `audinux` |
 | Host-only DNF repos | `google-cloud-sdk`, `k6-io` | `fedora-multimedia`, `mocktail`, `protonvpn-stable`, `virtio-win` |
 | DNF repo overrides | none | MEGAsync priority `10`; `fedora-multimedia` excludes `akmod-v4l2loopback` |
