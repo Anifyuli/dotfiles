@@ -74,20 +74,22 @@ ShellRoot {
                 }
             }
 
-            Row {
+            Column {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 5
+                spacing: 2
 
                 Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
                     text: "Dux Modular Shell"
                     color: "#ebdbb2"
                     font.family: "IBM Plex Sans"
                     font.pixelSize: 14
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Bold
                     renderType: Text.NativeRendering
                 }
 
                 Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
                     text: root.dmsVersion
                     color: "#ebdbb2"
                     font.family: "IBM Plex Sans"
