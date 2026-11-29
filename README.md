@@ -33,11 +33,14 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
   BlexMono Nerd Font text
 - Supporting: `~/.config/environment.d/90-dms.conf` and
   `~/.config/xdg-desktop-portal/niri-portals.conf`
-- systemd user overrides: `dms.service.d/override.conf` and
+- systemd user overrides: `dms.service.d/override.conf`,
+  `niri.service.d/override.conf`, and
   `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`. The DMS
   override sets `DMS_DANKBAR_LAYER=bottom` on Niri so app pop-up menus can draw
   over the bar; maximized windows still respect the bar's reserved area, while
-  fullscreen windows hide it.
+  fullscreen windows hide it. The Niri override clears the VT's retained boot
+  splash before the compositor starts, so login goes straight to the Quickshell
+  splash.
 - DMS loading splash: `~/.config/quickshell/dms-splash/shell.qml` plus
   `dms-splash.service`, a Quickshell overlay with the Fedora logo, DMS version,
   and a Plasma-style spinner until DMS answers IPC, with a 60s safety timeout.
