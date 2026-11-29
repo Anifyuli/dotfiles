@@ -32,7 +32,7 @@ ShellRoot {
         Image {
             id: fedoraLogo
             anchors.centerIn: parent
-            source: "file:///usr/share/icons/hicolor/96x96/apps/fedora-logo-icon.png"
+            source: "file:///usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png"
             width: 128
             height: 128
             fillMode: Image.PreserveAspectFit
