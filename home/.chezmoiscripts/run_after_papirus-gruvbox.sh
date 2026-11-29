@@ -21,19 +21,22 @@ for mode in dark light; do
   {
     printf '[Icon Theme]\n'
     printf 'Name=%s-Gruvbox\n' "$parent"
-    printf 'Comment=%s with Gruvbox folder colors\n' "$parent"
+    printf 'Comment=%s with Gruvbox folder colors and a Kitty icon\n' "$parent"
     printf 'Inherits=%s,hicolor\n' "$parent"
     printf 'FollowsColorScheme=true\n'
     dirs=""
     for size in "${sizes[@]}"; do
       dirs+="${dirs:+,}${size}x${size}/places"
     done
+    dirs+=",48x48/apps"
     printf 'Directories=%s\n' "$dirs"
     for size in "${sizes[@]}"; do
       printf '\n[%sx%s/places]\nSize=%s\nContext=Places\n' "$size" "$size" "$size"
     done
+    printf '\n[48x48/apps]\nSize=48\nContext=Applications\n'
   } > "$target_dir/index.theme"
 
+  mkdir -p "$target_dir/48x48/apps"
   for size in "${sizes[@]}"; do
     mkdir -p "$target_dir/${size}x${size}/places"
     for icon in "$source_dir/48x48/places"/*; do

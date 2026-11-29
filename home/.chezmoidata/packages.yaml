@@ -48,8 +48,8 @@ packages:
       - kernel-tkg-zen2-preempt:kernel-devel
       - kernel-tkg-zen2-preempt:kernel-modules-extra
     ThinkPad-X280:
-      # DMS doctor: image formats, audio visualizer, KDE menu, calendar events,
-      # and indexed launcher file search.
+      # DMS doctor / desktop: image formats, audio visualizer, calendar events,
+      # and indexed launcher file search. The KDE menu file is shipped in dotfiles.
       - cava
       - dms-companion
       - dux-search
@@ -58,7 +58,6 @@ packages:
       # Qt platform themes that read DMS-generated palettes (e.g. SiriKali).
       - qt5ct
       - qt6ct
-      - plasma-workspace
       - kernel-cachyos
       - kernel-cachyos-core
       - kernel-cachyos-devel-matched
