@@ -295,6 +295,17 @@ packages:
             skip_if_unavailable: "1"
             gpgkey: "https://negativo17.org/repos/RPM-GPG-KEY-slaanesh"
 
+      - file: mocktail
+        # Mocktail (third-party key)
+        sections:
+          - id: mocktail
+            name: Mocktail
+            baseurl: "https://mocktail.bigrat.space/rpm/$basearch/"
+            enabled: "1"
+            repo_gpgcheck: "1"
+            gpgcheck: "1"
+            gpgkey: "https://mocktail.bigrat.space/mocktail-packages.gpg"
+
       - file: protonvpn-stable
         # ProtonVPN stable release
         sections:
