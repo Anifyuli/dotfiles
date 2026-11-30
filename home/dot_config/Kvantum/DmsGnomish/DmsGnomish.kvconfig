@@ -50,6 +50,7 @@ submenu_overlap=3
 groupbox_top_label=false
 inline_spin_indicators=true
 animate_states=true
+no_window_pattern=true
 [Hacks]
 transparent_ktitle_label=true
 transparent_dolphin_view=false
@@ -374,8 +375,8 @@ frame.element=tooltip
 inherits=GenericFrame
 frame=false
 interior=false
+[Window]
+interior=false
+
 [Dialog]
-interior=true
-interior.element=dialog
-interior.x.patternsize=20
-interior.y.patternsize=15
+interior=false

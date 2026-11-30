@@ -1,0 +1,7 @@
+[Unit]
+Description=Sync Kvantum theme with DMS light/dark mode
+After=dms.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-kvantum-mode.sh
