@@ -2,7 +2,12 @@
 set -euo pipefail
 # dnf repo ensure - controlled by chezmoi (run_onchange_before)
 # Re-runs when content changes; idempotent per repo via rpm -q / grep guards.
+# Written files carry a marker, so removed repos can be pruned without /var state.
 # mise config hash: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
+
+M_YUM='# chezmoi-managed: dnf-repos/yum'
+M_OVER='# chezmoi-managed: dnf-repos/override'
+M_COPR='# chezmoi-managed: dnf-copr'
 
 ensure_remi() {
   rpm -q remi-release >/dev/null 2>&1 || \
@@ -90,8 +95,12 @@ ensure_gh_rpm() {
 }
 
 ensure_copr() {
-  local name="$1"
+  local name="$1" f
+  f="/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:${name//\//:}.repo"
   dnf copr list 2>/dev/null | grep -q "$name" || sudo dnf copr enable -y "$name"
+  [ -f "$f" ] || return 0
+  grep -qxF "${M_COPR}=${name}" "$f" ||
+    printf '%s\n' "${M_COPR}=${name}" | sudo tee -a "$f" >/dev/null
 }
 
 # Write a raw .repo file from a heredoc body, only when the rendered body
@@ -99,6 +108,7 @@ ensure_copr() {
 ensure_repo_file() {
   local file="$1" body target
   body="$(cat)"
+  body="${M_YUM}"$'\n'"${body}"
   target="/etc/yum.repos.d/${file}.repo"
   if [ -f "$target" ] && [ "$(cat "$target")" = "$body" ]; then
     return 0
@@ -112,6 +122,7 @@ ensure_repo_file() {
 ensure_repo_override() {
   local file="$1" body target
   body="$(cat)"
+  body="${M_OVER}"$'\n'"${body}"
   target="/etc/dnf/repos.override.d/${file}.repo"
   if [ -f "$target" ] && [ "$(cat "$target")" = "$body" ]; then
     return 0
@@ -137,6 +148,61 @@ purge_config_manager_opt() {
   fi
   echo "Removing config-manager override ${section}.${option} (now owned by chezmoi)..."
   sudo dnf5 config-manager unsetopt "${section}.${option}" || true
+}
+
+# Remove only files that carry our marker and are no longer declared in YAML.
+# Files owned by RPM packages or enabled manually are left alone.
+prune_marked() {
+  local dir="$1" marker="$2" wantfile f base
+  wantfile="$(mktemp)"
+  sed '/^$/d' | sort -u > "$wantfile"
+
+  for f in "$dir"/*.repo; do
+    [ -f "$f" ] || continue
+    grep -qxF "$marker" "$f" || continue
+    base="$(basename "$f")"
+    grep -Fxq -- "$base" "$wantfile" && continue
+    echo "Removing stale repo $f..."
+    sudo rm -f "$f"
+  done
+  rm -f "$wantfile"
+}
+
+prune_copr() {
+  local wantfile f slug
+  wantfile="$(mktemp)"
+  sed '/^$/d' | sort -u > "$wantfile"
+
+  for f in /etc/yum.repos.d/_copr:*.repo; do
+    [ -f "$f" ] || continue
+    slug="$(sed -n "s/^${M_COPR}=//p" "$f" | head -n1)"
+    [ -n "$slug" ] || continue
+    grep -Fxq -- "$slug" "$wantfile" && continue
+    echo "Removing stale Copr $slug..."
+    sudo dnf copr remove -y "$slug" || sudo rm -f "$f"
+  done
+  rm -f "$wantfile"
+}
+
+# One-time migration: repo files written before markers existed carry no
+# marker. Tag the known legacy stems so the prune pass can also remove entries
+# deleted before this script started marking files. No-op once tagged.
+mark_legacy_repos() {
+  local stem f
+  for stem in \
+    charm cloudflare-warp cloudflared fedora-rar fedora-spotify \
+    google-chrome google-chrome-canary megasync tailscale \
+    google-cloud-sdk k6-io fedora-multimedia mocktail \
+    protonvpn-stable virtio-win; do
+    f="/etc/yum.repos.d/${stem}.repo"
+    [ -f "$f" ] || continue
+    grep -qxF "$M_YUM" "$f" || printf '%s\n' "$M_YUM" | sudo tee -a "$f" >/dev/null
+  done
+  for stem in terra cisco-openh264 MEGAsync fedora-multimedia-excludepkgs; do
+    f="/etc/dnf/repos.override.d/${stem}.repo"
+    [ -f "$f" ] || continue
+    grep -qxF "$M_OVER" "$f" || printf '%s\n' "$M_OVER" | sudo tee -a "$f" >/dev/null
+  done
 }
 
 ensure_remi
@@ -193,3 +259,26 @@ ensure_repo_override {{ $ov.file | quote }} <<'REPO'
 {{ end }}{{ if hasKey $ov "excludepkgs" }}purge_config_manager_opt {{ $ov.section | quote }} "excludepkgs"
 {{ end }}{{ if hasKey $ov "includepkgs" }}purge_config_manager_opt {{ $ov.section | quote }} "includepkgs"
 {{ end }}{{ end }}
+
+# --- prune entries removed from YAML (marker = chezmoi ownership) ---
+mark_legacy_repos
+{{ $prune_repos := concat .packages.repos_common (default list (index .packages.repos .chezmoi.hostname)) }}
+prune_marked /etc/yum.repos.d "$M_YUM" <<'DESIRED_REPOS'
+{{ range $prune_repos }}
+{{ .file }}.repo
+{{ end }}
+DESIRED_REPOS
+
+{{ $prune_overrides := concat .packages.repo_overrides_common (default list (index .packages.repo_overrides .chezmoi.hostname)) }}
+prune_marked /etc/dnf/repos.override.d "$M_OVER" <<'DESIRED_OVERRIDES'
+{{ range $prune_overrides }}
+{{ .file }}.repo
+{{ end }}
+DESIRED_OVERRIDES
+
+{{ $prune_coprs := concat .packages.copr_common (default list (index .packages.copr .chezmoi.hostname)) }}
+prune_copr <<'DESIRED_COPR'
+{{ range $prune_coprs }}
+{{ . }}
+{{ end }}
+DESIRED_COPR

@@ -136,7 +136,10 @@ Where each difference lives:
   DNF repo files, and repo overrides.
 - `.chezmoi.toml.tmpl` — prompted data (Sirojulanam values only on X280).
 - `.chezmoiscripts/` — package, repo, Mise, Soar, and TPM bootstrap; the
-  package/repo scripts are host-aware.
+  package/repo scripts are host-aware. The repo script also prunes
+  chezmoi-marked `.repo` files and Copr repos removed from the YAML lists;
+  unmarked RPM-owned or manually enabled repos are never touched. A one-time
+  pass tags files written before markers existed.
 - `dot_config/mise/config.toml.tmpl` — host-specific tools and hooks.
 - `dot_config/private_fish/config.fish.tmpl` — Android SDK environment.
 - `private_dot_ssh/config.tmpl` — Sirojulanam SSH entries.

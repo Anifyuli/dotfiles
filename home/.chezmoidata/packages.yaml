@@ -72,6 +72,8 @@ packages:
   # `file` = repo filename stem, `sections` = one or more repo blocks, and
   # values are kept as strings so "0" (disabled section) is not dropped.
   # `repos_common` applies to every host, `repos` adds host-only repos.
+  # Written files carry a `# chezmoi-managed: dnf-repos/...` marker; entries
+  # removed from these lists are pruned on the next apply.
   repos_common:
     - file: charm
       # Charm CLI (charmbracelet)
@@ -292,17 +294,6 @@ packages:
             metadata_expire: 6h
             skip_if_unavailable: "1"
             gpgkey: "https://negativo17.org/repos/RPM-GPG-KEY-slaanesh"
-
-      - file: mocktail
-        # Mocktail (third-party key)
-        sections:
-          - id: mocktail
-            name: Mocktail
-            baseurl: "https://mocktail.bigrat.space/rpm/$basearch/"
-            enabled: "1"
-            repo_gpgcheck: "1"
-            gpgcheck: "1"
-            gpgkey: "https://mocktail.bigrat.space/mocktail-packages.gpg"
 
       - file: protonvpn-stable
         # ProtonVPN stable release
