@@ -678,5 +678,6 @@
       "id": "settings",
       "enabled": false
     }
-  ]
+  ],
+  "updaterNotify": true
 }
