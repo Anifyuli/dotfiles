@@ -17,9 +17,19 @@ for pkg in \
     repo_tag="${repo_tag#kernel-}"
     repo_tag="${repo_tag//-/_}"
     name="${pkg#*:}"
-    if ! rpm -q --last "$name" 2>/dev/null | head -n1 | grep -q "$repo_tag"; then
-      echo "Installing $name (from ${pkg%%:*})..."
-      sudo dnf install -y "$name"
+    # Multiple kernel versions can be installed. Matching only the newest
+    # misses the Copr build when Fedora ships a higher version, which made
+    # every apply reinstall the generic kernel instead.
+    if ! rpm -q "$name" 2>/dev/null | grep -q "$repo_tag"; then
+      repo_slug="${pkg%%:*}"
+      repoid="$(dnf copr list 2>/dev/null |
+        awk -F/ -v p="$repo_slug" '$NF == p && NF == 3 { print "copr:" $1 ":" $2 ":" $3; exit }')"
+      if [ -z "$repoid" ]; then
+        echo "No enabled Copr repo for $repo_slug; refusing to install $name from default repos" >&2
+        exit 1
+      fi
+      echo "Installing $name from $repoid..."
+      sudo dnf install --from-repo="$repoid" --allow-downgrade -y "$name"
     fi
   elif ! rpm -q "$pkg" >/dev/null 2>&1; then
     echo "Installing $pkg..."

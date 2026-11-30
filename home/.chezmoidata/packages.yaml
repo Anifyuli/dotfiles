@@ -38,10 +38,11 @@ packages:
     - nerdfontssymbolsonly-nerd-fonts
     - scx-scheds
     - scx-sync-powerprofiles
-  # A "repo:package" entry installs `package` only once the installed
-  # package's release matches a tag derived from `repo` (strip a leading
-  # "kernel-" and turn "-" into "_"), instead of the plain rpm -q guard —
-  # for packages whose name doesn't change when sourced from a Copr repo.
+  # A "repo:package" entry installs `package` only when no installed version
+  # matches a tag derived from `repo` (strip a leading "kernel-" and turn "-"
+  # into "_"). The repo part is also the Copr project used to pin the install
+  # with dnf5 --from-repo, so a same-named generic kernel cannot win by having
+  # a higher version.
   dnf:
     ThinkPad-L15G2a:
       - kernel-tkg-zen2-preempt:kernel
