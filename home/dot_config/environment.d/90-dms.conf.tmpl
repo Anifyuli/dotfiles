@@ -3,6 +3,10 @@
 QT_QPA_PLATFORMTHEME=qt5ct
 QT_QPA_PLATFORMTHEME_QT6=qt6ct
 QT_WAYLAND_DECORATION=adwaita
+# Cursor theme for apps DMS doesn't spawn itself (XWayland children, terminals).
+# Keep in sync with DMS Settings > cursor theme (currently Bibata-Modern-Ice).
+XCURSOR_THEME=Bibata-Modern-Ice
+XCURSOR_SIZE=24
 TERMINAL=kitty
 XDG_MENU_PREFIX=plasma-
 {{- else -}}

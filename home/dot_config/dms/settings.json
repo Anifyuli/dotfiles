@@ -82,7 +82,7 @@
       "iconScale": 1.06,
       "autoHide": false,
       "autoHideStrict": false,
-      "autoHideDelay": 250,
+      "autoHideDelay": 150,
       "showOnWindowsOpen": false,
       "openOnOverview": false,
       "visible": true,
@@ -589,7 +589,7 @@
     }
   },
   "terminalPalette": "medium",
-  "systemTrayIconTintMode": "monochrome",
+  "systemTrayIconTintMode": "secondary",
   "notificationSummaryFontSize": 16,
   "notificationBodyFontSize": 14,
   "fontFamily": "IBM Plex Sans",
@@ -679,5 +679,17 @@
       "enabled": false
     }
   ],
-  "updaterNotify": true
+  "updaterNotify": true,
+  "weatherProviders": [
+    {
+      "id": "openmeteo",
+      "enabled": true
+    },
+    {
+      "id": "metno",
+      "enabled": true
+    }
+  ],
+  "systemTrayIconTintSaturation": 50,
+  "systemTrayIconTintStrength": 200
 }
