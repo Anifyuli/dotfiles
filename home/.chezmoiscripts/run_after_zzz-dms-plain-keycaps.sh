@@ -245,6 +245,15 @@ if [[ ! -f "$hash_file" ]] || [[ "$(cat "$hash_file")" != "$new_hash" ]]; then
 fi
 printf '%s\n' "$new_hash" > "$hash_file"
 
+# DMS 2.x no longer ships a mango-session.target, but old enablement runs left
+# a dangling dms.service symlink there that `dms doctor` still reports.
+mango_wants="$HOME/.config/systemd/user/mango-session.target.wants"
+if [[ -d "$mango_wants" ]]; then
+    rm -f "$mango_wants/dms.service"
+    rmdir "$mango_wants" 2>/dev/null || true
+    systemctl --user daemon-reload || true
+fi
+
 if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet dms.service 2>/dev/null; then
     systemctl --user daemon-reload
     if ((changed)) || ! systemctl --user show -p Environment --value dms.service 2>/dev/null | grep -q 'DMS_SHELL_DIR='; then
