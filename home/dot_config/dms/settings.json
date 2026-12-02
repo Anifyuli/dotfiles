@@ -505,46 +505,6 @@
       "row": 3
     },
     {
-      "id": "darkMode",
-      "enabled": true,
-      "w": 1,
-      "h": 1,
-      "col": 0,
-      "row": 4
-    },
-    {
-      "id": "nightMode",
-      "enabled": true,
-      "w": 1,
-      "h": 1,
-      "col": 1,
-      "row": 4
-    },
-    {
-      "id": "doNotDisturb",
-      "enabled": true,
-      "w": 1,
-      "h": 1,
-      "col": 2,
-      "row": 4
-    },
-    {
-      "id": "idleInhibitor",
-      "enabled": true,
-      "w": 1,
-      "h": 1,
-      "col": 3,
-      "row": 4
-    },
-    {
-      "id": "diskUsage",
-      "enabled": true,
-      "w": 4,
-      "h": 1,
-      "col": 4,
-      "row": 4
-    },
-    {
       "id": "runningApps",
       "enabled": true,
       "w": 4,
@@ -560,13 +520,68 @@
       "h": 1,
       "small": true,
       "col": 7,
-      "row": 6
+      "row": 7
     },
     {
       "id": "plugin_dankKDEConnect",
       "enabled": true,
       "w": 4,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 5
+    },
+    {
+      "id": "quickTiles",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "instanceId": "mx5hs6uw2elrqz9curps48uo07t1t7",
+      "col": 0,
+      "row": 4
+    },
+    {
+      "id": "diskUsage",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 4,
+      "row": 4
+    },
+    {
+      "id": "plugin_niriDS",
+      "enabled": true,
+      "w": 8,
+      "h": 1,
+      "col": 0,
+      "row": 6
+    },
+    {
+      "id": "darkMode",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+    },
+    {
+      "id": "nightMode",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+    },
+    {
+      "id": "doNotDisturb",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+    },
+    {
+      "id": "idleInhibitor",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
     }
   ],
   "dankLauncherV2Size": "compact",
@@ -691,5 +706,8 @@
     }
   ],
   "systemTrayIconTintSaturation": 50,
-  "systemTrayIconTintStrength": 200
+  "systemTrayIconTintStrength": 200,
+  "displayProfileAutoSelect": true,
+  "displaySnapToEdge": false,
+  "updaterUpgradeInWindow": true
 }
