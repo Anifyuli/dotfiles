@@ -8,7 +8,16 @@
     "dankKDEConnect": {
       "repo": "https://github.com/duxlabs-dev/dux-plugins",
       "path": "DankKDEConnect",
-      "commit": "a486ffcf15f81d578710fae31d6129b3a210d3f5"
+      "commit": "b493ea1cc5e1bf0e2929589ae5a0815f7caaf519"
+    },
+    "niriDS": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "niriDS",
+      "commit": "3575e11e9ba494548b901c11b999a1f3f5718996"
+    },
+    "niriDSA": {
+      "repo": "https://github.com/jdkamalakar/DMS-Niri_Display_Settings",
+      "commit": "2c8347fdee6188775ca74aad6b5bd1b6570bce41"
     }
   }
 }

@@ -16,6 +16,9 @@ packages:
     ThinkPad-X280:
       - anifyuliansyah/dms-companion
       - bieszczaders/kernel-cachyos
+      # Niri + DMS stack: dms ships its own repo, quickshell/dux-* live in dux-repo.
+      - duxlabs/dms
+      - duxlabs/dux-repo
       - sneexy/python-validity
       - whitehara/kernel-cachyos-preempt
       - wojnilowicz/ungoogled-chromium
@@ -59,6 +62,23 @@ packages:
       # Qt platform themes that read DMS-generated palettes (e.g. SiriKali).
       - qt5ct
       - qt6ct
+      # Niri + DMS desktop stack. quickshell comes from dux-repo; dms pulls it
+      # as a dependency, but declaring it keeps the shell version explicit.
+      - niri
+      - dms
+      - quickshell
+      - wl-mirror
+      - wayland-utils
+      - xwayland-satellite
+      # Portals referenced by niri-portals.conf: GNOME for screencast/screenshot,
+      # GTK for access/notifications/file chooser, oo7 for the Secret portal.
+      - xdg-desktop-portal-gnome
+      - xdg-desktop-portal-gtk
+      - oo7-portal
+      # DMS features reported by `dms doctor --verbose`.
+      - dux-calendar
+      - dux-files
+      - matugen
       - kernel-cachyos
       - kernel-cachyos-core
       - kernel-cachyos-devel-matched
