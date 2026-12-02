@@ -280,3 +280,12 @@ include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
 include optional=true "dms/windowrules.kdl"
+
+// wl-mirror (profil Mirror DMS/niriDS): jangan tarik fokus dari layar asal.
+// Penempatan jendela ke output target ditangani wrapper ~/.local/bin/wl-mirror
+// yang mendeteksi output dari argumen --fullscreen-output, jadi tidak
+// hardcode nama konektor di sini.
+window-rule {
+    match app-id=r#"^at\.yrlf\.wl_mirror$"#
+    open-focused false
+}

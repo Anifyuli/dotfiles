@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Wrapper wl-mirror untuk niri.
+#
+# Dipakai otomatis oleh plugin DMS niriDS (lewat PATH ~/.local/bin).
+# Kalau dipanggil dengan --fullscreen-output <target> <source>:
+#   1. pindahkan fokus ke <target> sementara, supaya jendela mirror lahir dan
+#      fullscreen di output yang benar (bukan sempat muncul di layar asal);
+#   2. setelah jendela mirror terlihat, kembalikan fokus ke output asal.
+# Pemanggilan wl-mirror lain (tanpa --fullscreen-output) diteruskan apa adanya.
+set -u
+
+REAL=/usr/bin/wl-mirror
+
+target=""
+argv=("$@")
+i=0
+while (( i < ${#argv[@]} )); do
+    arg=${argv[i]}
+    case $arg in
+        --fullscreen-output)
+            (( i++ ))
+            target=${argv[i]:-}
+            ;;
+        --fullscreen-output=*)
+            target=${arg#*=}
+            ;;
+        --no-fullscreen-output)
+            target=""
+            ;;
+        --title|--backend|--scaling|--transform|--region|-b|-s|-t|-r)
+            (( i++ ))
+            ;;
+    esac
+    (( i++ ))
+done
+
+if [[ -z $target ]] || ! command -v niri >/dev/null 2>&1; then
+    exec "$REAL" "$@"
+fi
+
+orig=$(niri msg --json focused-output 2>/dev/null | jq -r '.name // empty')
+if [[ -z $orig || $orig == "$target" ]]; then
+    exec "$REAL" "$@"
+fi
+
+if ! niri msg action focus-monitor "$target" >/dev/null 2>&1; then
+    exec "$REAL" "$@"
+fi
+
+# Script ini akan di-exec menjadi wl-mirror, jadi PID-nya tetap sama. Helper
+# menunggu jendela dengan PID itu muncul, lalu mengembalikan fokus.
+(
+    for ((n = 0; n < 100; n++)); do
+        if niri msg --json windows 2>/dev/null \
+            | jq -e --argjson pid $$ \
+                'any(.[]; .pid == $pid and .app_id == "at.yrlf.wl_mirror")' \
+                >/dev/null 2>&1; then
+            break
+        fi
+        sleep 0.03
+    done
+    niri msg action focus-monitor "$orig" >/dev/null 2>&1 || true
+) &
+
+exec "$REAL" "$@"
