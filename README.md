@@ -50,8 +50,8 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 - `~/.local/share/dms-battery-threshold` (deprecated helper module, kept for
   reference; superseded by `dms-companion`)
 
-DMS/Niri files are shared rather than host-gated. They are installed on every
-host but consumed only where that session runs (currently ThinkPad-X280).
+DMS/Niri files are host-gated to ThinkPad-X280, the only host running that
+session. Non-X280 hosts keep only the common desktop configuration.
 
 Kitty follows DMS light/dark changes automatically on Kitty 0.47+ through
 `auto_reload_config`; no watcher service or helper script is needed. Generated
@@ -103,8 +103,10 @@ shell-launched apps inherit it too.
 
 ### Intentionally not managed
 
-- `~/.config/dms/plugins/` — installed by DMS; one local checkout carries an
-  unpublished Phone Connect patch and must stay local.
+- `~/.config/dms/plugins/` — installed by DMS from the tracked
+  `plugins.lock.json`. Exact source archives for the currently installed
+  X280 plugins live in `assets/dms-plugins/` as an offline fallback; the live
+  tree stays local because one checkout may carry an unpublished patch.
 - DMS runtime state: `.firstlaunch`, `.changelog-2.1`, `~/.local/state/dms*`,
   theme copies, and GTK DMS backups.
 - WakaTime config and API key (`.wakatime.cfg`, `.wakatime/`).
@@ -129,6 +131,7 @@ hosts get only the common configuration and no host-only packages/repos.
 | SSH | `myvps` only | also Sirojulanam server and `gitlab-sirojulanam` (IP/port prompted once) |
 | Prompted Chezmoi data | `myvps_ip` | `myvps_ip`, `sirojulanam_server_ip`, `sirojulanam_server_port` |
 | Zed config | managed | ignored (host-local) |
+| Niri + DMS stack | not applied | managed |
 
 Where each difference lives:
 
@@ -143,7 +146,8 @@ Where each difference lives:
 - `dot_config/mise/config.toml.tmpl` — host-specific tools and hooks.
 - `dot_config/private_fish/config.fish.tmpl` — Android SDK environment.
 - `private_dot_ssh/config.tmpl` — Sirojulanam SSH entries.
-- `.chezmoiignore` — Zed on X280 plus the DMS exclusions above.
+- `.chezmoiignore` — Zed on X280, plus the Niri/DMS stack and DMS plugin
+  runtime tree excluded everywhere else.
 
 ## Preview
 

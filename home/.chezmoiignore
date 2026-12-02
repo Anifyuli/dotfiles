@@ -19,6 +19,19 @@
 .config/qt5ct/qt5ct.conf
 .config/qt6ct/qt6ct.conf
 .config/menus/plasma-applications.menu
+
+# Niri + DMS desktop stack runs only on ThinkPad-X280.
+.config/niri/
+.config/dms/
+.config/dms-companion/
+.config/quickshell/
+.config/systemd/user/dms.service.d/
+.config/systemd/user/dms-splash.service
+.config/systemd/user/graphical-session.target.wants/dms-splash.service
+.config/environment.d/90-dms.conf
+.config/xdg-desktop-portal/niri-portals.conf
+.local/bin/wl-mirror
+.local/share/dms-battery-threshold/
 {{ end }}
 
 # DMS plugins are installed by DMS. One local checkout carries an unpublished

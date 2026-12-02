@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Niri + DMS desktop stack exists only on ThinkPad-X280.
+if [[ "$(hostname -s)" != "ThinkPad-X280" ]]; then
+    exit 0
+fi
+
 # Build a user-level DMS shell dir with plain-text keycap labels and a
 # fullscreen-reveal widget-pill tweak.
 # Everything mirrors the installed shell except Common/KeyUtils.js and
