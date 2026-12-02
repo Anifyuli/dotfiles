@@ -14,7 +14,11 @@
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "workspaceSwitcher",
+        {
+          "id": "workspaceSwitcher",
+          "enabled": true,
+          "showWorkspacePadding": true
+        },
         {
           "id": "focusedWindow",
           "enabled": true,
