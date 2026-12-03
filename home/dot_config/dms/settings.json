@@ -63,7 +63,7 @@
       "surfaceColor": "default",
       "surfaceCustomColor": "#6750A4",
       "widgetFollowInterfaceStyle": false,
-      "widgetTransparency": 0.45,
+      "widgetTransparency": 0.75,
       "squareCorners": false,
       "noBackground": false,
       "widgetStyle": "pills",
@@ -228,8 +228,8 @@
   "batteryNotifyChargeLimit": true,
   "batteryChargeLimitNotificationType": 1,
   "iconThemePerMode": true,
-  "iconThemeDark": "Papirus-Dark-Gruvbox",
-  "iconThemeLight": "Papirus-Light-Gruvbox",
+  "iconThemeDark": "Papirus-Dark-DMS",
+  "iconThemeLight": "Papirus-Light-DMS",
   "monoFontFamily": "BlexMono Nerd Font",
   "displayFontFamily": "IBM Plex Sans",
   "avatarRing": "primary",
@@ -248,25 +248,11 @@
         "transparency": 0,
         "weight": 0,
         "twoTone": true,
-        "showDate": false,
+        "showDate": true,
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
         "autoPosition": false,
-        "colorMode": "default",
-        "customColor": "#ffffff"
-      }
-    },
-    {
-      "id": "lock_date",
-      "widgetType": "lockDate",
-      "enabled": true,
-      "config": {
-        "displayPreferences": [
-          "all"
-        ],
-        "syncPositionAcrossScreens": true,
-        "format": "short",
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -339,25 +325,11 @@
         "transparency": 0,
         "weight": 0,
         "twoTone": true,
-        "showDate": false,
+        "showDate": true,
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
         "autoPosition": false,
-        "colorMode": "default",
-        "customColor": "#ffffff"
-      }
-    },
-    {
-      "id": "lock_date",
-      "widgetType": "lockDate",
-      "enabled": true,
-      "config": {
-        "displayPreferences": [
-          "all"
-        ],
-        "syncPositionAcrossScreens": true,
-        "format": "short",
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -713,5 +685,7 @@
   "systemTrayIconTintStrength": 200,
   "displayProfileAutoSelect": true,
   "displaySnapToEdge": false,
-  "updaterUpgradeInWindow": true
+  "updaterUpgradeInWindow": true,
+  "blurLayerOutlineOpacity": 0,
+  "widgetColorMode": "default"
 }
