@@ -408,9 +408,11 @@ packages:
         section: MEGAsync
         priority: "10"
 
-      - file: fedora-multimedia-excludepkgs
+      - file: fedora-multimedia
         # The machine had excludepkgs=akmod-v4l2loopback inside the repo file;
         # kept as a drop-in so a repo file refresh cannot lose it.
         section: fedora-multimedia
         excludepkgs:
           - akmod-v4l2loopback
+          - libheif
+          - vvdec-libs 
