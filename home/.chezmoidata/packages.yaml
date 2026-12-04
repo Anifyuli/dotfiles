@@ -415,4 +415,5 @@ packages:
         excludepkgs:
           - akmod-v4l2loopback
           - libheif
+          - libheif-*
           - vvdec-libs 
