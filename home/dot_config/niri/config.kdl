@@ -236,14 +236,15 @@ window-rule {
     open-maximized-to-edges true
 }
 // Panel systray MEGA/WARP: dropdown floating ringkas di kanan atas, dekat tray.
-// Judul eksplisit menjaga jendela MEGA lain tetap tile.
+// Ukuran mengikuti InfoDialog MEGAsync (402x564, radius 10) supaya tidak
+// melar/motong isi popup. Judul eksplisit menjaga jendela MEGA lain tetap tile.
 window-rule {
     match app-id="MEGAsync" title="^MEGAsync$"
     open-floating true
-    default-column-width { fixed 480; }
-    default-window-height { fixed 420; }
-    default-floating-position x=0 y=0 relative-to="top-right"
-    geometry-corner-radius 12
+    default-column-width { fixed 402; }
+    default-window-height { fixed 564; }
+    default-floating-position x=8 y=8 relative-to="top-right"
+    geometry-corner-radius 10
     clip-to-geometry true
 }
 window-rule {
