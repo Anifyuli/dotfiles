@@ -20,6 +20,13 @@ fish_add_path --global --move --path \
     $ANDROID_HOME/platform-tools
 {{- end }}
 
+# Use Chrome Canary for Flutter DevTools / flutter run -d chrome
+{{- if eq .chezmoi.os "linux" }}
+if test -x /usr/bin/google-chrome-canary
+    set -gx CHROME_EXECUTABLE /usr/bin/google-chrome-canary
+end
+{{- end }}
+
 # Abbrs
 abbr --add cle clear
 
