@@ -3,6 +3,7 @@ packages:
   copr_common:
     - anifyuliansyah/ab-download-manager
     - anifyuliansyah/my-tweaks
+    - anifyuliansyah/plymouth-static-logo
     - bieszczaders/kernel-cachyos-addons
     - birkch/QDiskInfo
     - jdxcode/mise
@@ -40,6 +41,7 @@ packages:
     - msttcore-fonts-installer
     - neovim
     - nerdfontssymbolsonly-nerd-fonts
+    - plymouth-theme-static-logo
     - scx-scheds
     - scx-sync-powerprofiles
   # A "repo:package" entry installs `package` only when no installed version
@@ -415,6 +417,7 @@ packages:
         section: fedora-multimedia
         excludepkgs:
           - akmod-v4l2loopback
+          - gstreamer1-plugins-*
           - libheif
           - libheif-*
           - vvdec-libs 
