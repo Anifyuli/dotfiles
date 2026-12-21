@@ -417,6 +417,7 @@ packages:
         section: fedora-multimedia
         excludepkgs:
           - akmod-v4l2loopback
+          - gstreamer1-plugin-*
           - gstreamer1-plugins-*
           - libheif
           - libheif-*
