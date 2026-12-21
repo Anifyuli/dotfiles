@@ -2,7 +2,7 @@
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "barConfigs": [
     {
       "id": "default",
@@ -22,7 +22,7 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": true
+          "focusedWindowShowAppName": false
         }
       ],
       "centerWidgets": [
@@ -38,9 +38,36 @@
       "rightWidgets": [
         "systemTray",
         "clipboard",
-        "memUsage",
-        "notificationButton",
-        "battery",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "notificationButton",
+          "enabled": true,
+          "hideWhenEmpty": true
+        },
+        {
+          "id": "battery",
+          "enabled": true,
+          "batteryStyle": "icon",
+          "batteryDirection": "vertical",
+          "showBatteryPowerDischarging": false,
+          "showBatteryPowerCharging": false,
+          "batterySeparator": "gap",
+          "showBatteryPercent": true,
+          "showBatteryPercentOnlyOnBattery": false,
+          "showBatteryTime": false
+        },
         {
           "id": "privacyIndicator",
           "enabled": true,
@@ -70,7 +97,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -111,7 +138,13 @@
       "hoverPopouts": false,
       "hoverPopoutDelay": 150,
       "island": false,
-      "dot": false
+      "dot": false,
+      "revealCornersOnly": true,
+      "revealCornerSize": 160,
+      "revealIgnoreApps": [
+        "virt-manager"
+      ],
+      "revealSuppressed": false
     }
   ],
   "connectedFrameBarStyleBackups": {},
@@ -134,6 +167,7 @@
       "spacing": 8,
       "itemSpacing": 8,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 0.6,
       "followInterfaceStyle": false,
@@ -141,10 +175,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -229,7 +265,7 @@
   "batteryChargeLimitNotificationType": 1,
   "iconThemePerMode": true,
   "iconThemeDark": "Papirus-Dark-DMS",
-  "iconThemeLight": "Papirus-Light-DMS",
+  "iconThemeLight": "Papirus-DMS",
   "monoFontFamily": "BlexMono Nerd Font",
   "displayFontFamily": "IBM Plex Sans",
   "avatarRing": "primary",
@@ -483,10 +519,10 @@
     {
       "id": "runningApps",
       "enabled": true,
-      "w": 4,
+      "w": 3.5,
       "h": 1,
       "small": false,
-      "col": 4,
+      "col": 4.5,
       "row": 5
     },
     {
@@ -496,24 +532,15 @@
       "h": 1,
       "small": true,
       "col": 7,
-      "row": 7
+      "row": 6
     },
     {
       "id": "plugin_dankKDEConnect",
       "enabled": true,
-      "w": 4,
+      "w": 3.5,
       "h": 1,
-      "col": 0,
+      "col": 1,
       "row": 5
-    },
-    {
-      "id": "quickTiles",
-      "enabled": true,
-      "w": 4,
-      "h": 1,
-      "instanceId": "mx5hs6uw2elrqz9curps48uo07t1t7",
-      "col": 0,
-      "row": 4
     },
     {
       "id": "diskUsage",
@@ -526,7 +553,7 @@
     {
       "id": "plugin_niriDS",
       "enabled": true,
-      "w": 8,
+      "w": 3.5,
       "h": 1,
       "col": 0,
       "row": 6
@@ -536,28 +563,48 @@
       "enabled": true,
       "w": 1,
       "h": 1,
-      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+      "col": 0,
+      "row": 4
     },
     {
       "id": "nightMode",
       "enabled": true,
       "w": 1,
       "h": 1,
-      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+      "col": 1,
+      "row": 4
     },
     {
       "id": "doNotDisturb",
       "enabled": true,
       "w": 1,
       "h": 1,
-      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+      "col": 2,
+      "row": 4
     },
     {
       "id": "idleInhibitor",
       "enabled": true,
       "w": 1,
       "h": 1,
-      "group": "mx5hs6uw2elrqz9curps48uo07t1t7"
+      "col": 3,
+      "row": 4
+    },
+    {
+      "id": "builtin_cups",
+      "enabled": true,
+      "w": 3.5,
+      "h": 1,
+      "col": 3.5,
+      "row": 6
+    },
+    {
+      "id": "screenshot",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "col": 0,
+      "row": 5
     }
   ],
   "dankLauncherV2Size": "compact",
@@ -593,7 +640,7 @@
   "lockPamExternallyManaged": true,
   "lockScreenVideoEnabled": false,
   "batteryAutoPowerSaver": true,
-  "acProfileName": "2",
+  "acProfileName": "",
   "batteryProfileName": "1",
   "dashOptions": {
     "weather": {
@@ -687,5 +734,21 @@
   "displaySnapToEdge": false,
   "updaterUpgradeInWindow": true,
   "blurLayerOutlineOpacity": 0,
-  "widgetColorMode": "default"
+  "widgetColorMode": "default",
+  "wallpaperBackgroundColorMode": "black",
+  "networkPreference": "auto",
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "screenshotCursor": true,
+  "batteryNotifyLow": true,
+  "batteryPopoutPowerStyle": "circle",
+  "batteryPopoutStyle": "line",
+  "iconAppStyle": "color",
+  "matugenChromiumPolicy": true,
+  "matugenBrowserProfiles": true,
+  "spotlightSectionViewModes": {
+    "apps": "icons"
+  },
+  "screenshotAnnotate": true,
+  "reduceMotion": false
 }

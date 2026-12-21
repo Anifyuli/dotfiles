@@ -36,7 +36,7 @@ application/vnd.comicbook-rar=qpdfview.desktop;org.gnome.Papers.desktop;
 application/x-bzpdf=qpdfview.desktop;org.gnome.Papers.desktop;
 application/x-ext-pdf=qpdfview.desktop;org.gnome.Papers.desktop;
 application/x-gzpdf=qpdfview.desktop;org.gnome.Papers.desktop;
-inode/directory=dev.duxlabs.files.desktop;
+inode/directory=dev.zed.Zed-Preview.desktop;dev.duxlabs.files.desktop;
 application/x-flac=io.github.quodlibet.QuodLibet.desktop;
 audio/aac=io.github.quodlibet.QuodLibet.desktop;
 audio/aiff=io.github.quodlibet.QuodLibet.desktop;
@@ -71,6 +71,7 @@ application/x-rar=xarchiver.desktop;
 application/x-tar=xarchiver.desktop;
 application/x-xz=xarchiver.desktop;
 application/zip=xarchiver.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop;
 
 [Default Applications]
 video/mp4=vlc.desktop

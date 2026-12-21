@@ -22,6 +22,7 @@ packages:
       - sneexy/python-validity
       - whitehara/kernel-cachyos-preempt
       - wojnilowicz/ungoogled-chromium
+      - yalter/niri-git
       - ycollet/audinux
   dnf_common:
     - ananicy-cpp
@@ -417,3 +418,10 @@ packages:
           - libheif
           - libheif-*
           - vvdec-libs 
+
+      - file: yalter-niri-git
+        # The niri-git build (0.0.git.*) versions lower than Fedora's 26.04, so
+        # without priority dnf would flip back to the release build and lose
+        # the GlobalShortcuts/GrabAccelerator support dms doctor checks for.
+        section: copr:copr.fedorainfracloud.org:yalter:niri-git
+        priority: "1"

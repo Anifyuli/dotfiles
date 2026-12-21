@@ -293,3 +293,4 @@ window-rule {
     match app-id=r#"^at\.yrlf\.wl_mirror$"#
     open-focused false
 }
+include "dms/animations.kdl"
