@@ -39,5 +39,5 @@ window-rule {
 
 layer-rule {
     match namespace="^dms:notification-popup$"
-    block-out-from "screencast"
+    block-out-from "screencast" kind="hide"
 }
