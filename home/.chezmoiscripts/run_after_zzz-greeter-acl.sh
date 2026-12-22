@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Niri + DMS desktop stack exists only on ThinkPad-X280.
+if [[ "$(hostname -s)" != "ThinkPad-X280" ]]; then
+    exit 0
+fi
+
 # Keep the DMS greeter able to read this user's theme and wallpaper state.
 #
 # greetd runs the greeter as the unprivileged `greeter` user. DMS links the

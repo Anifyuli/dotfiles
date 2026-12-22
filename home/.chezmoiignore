@@ -32,7 +32,11 @@
 .config/environment.d/90-dms.conf
 .config/xdg-desktop-portal/niri-portals.conf
 .local/bin/wl-mirror
+.local/bin/btrfs-assistant-themed.sh
+.local/bin/install-btrfs-assistant-root-theme.sh
 .local/share/dms-battery-threshold/
+.local/share/btrfs-assistant-root/
+.local/share/applications/btrfs-assistant.desktop
 {{ end }}
 
 # DMS plugins are installed by DMS. One local checkout carries an unpublished

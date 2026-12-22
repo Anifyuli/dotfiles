@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Build Gruvbox-colored Papirus icon themes that inherit the installed themes.
+# DMS/Niri desktop look exists only on ThinkPad-X280.
 set -euo pipefail
+
+if [[ "$(hostname -s)" != "ThinkPad-X280" ]]; then
+    exit 0
+fi
 
 sizes=(16 22 24 32 48 64 96)
 icon_root="${PAPIRUS_GRUVBOX_ICON_ROOT:-$HOME/.local/share/icons}"
