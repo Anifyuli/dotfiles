@@ -18,6 +18,7 @@
 .config/Kvantum/
 .config/qt5ct/qt5ct.conf
 .config/qt6ct/qt6ct.conf
+.config/kdeglobals
 .config/menus/plasma-applications.menu
 
 # Niri + DMS desktop stack runs only on ThinkPad-X280.
