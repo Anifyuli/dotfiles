@@ -247,7 +247,7 @@ window-rule {
     match app-id=r#"(?i)^mega(sync|\.nz)?$"#
     match app-id=r#"^nz\.co\.mega\."#
     open-floating true
-    default-floating-position x=0 y=5 relative-to="top-right"
+    default-floating-position x=30 y=5 relative-to="top-right"
     geometry-corner-radius 10
     clip-to-geometry true
     draw-border-with-background false
