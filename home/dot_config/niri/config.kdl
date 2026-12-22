@@ -217,6 +217,13 @@ window-rule {
     match app-id=r#"^xdg-desktop-portal$"#
     open-floating true
 }
+// File chooser (Dux portal + generic) centered.
+window-rule {
+    match app-id=r#"^dev\.duxlabs\.files"#
+    match title=r#"^(Open|Save|Select|Choose|Upload) .*"#
+    open-floating true
+    open-focused true
+}
 window-rule {
     match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"
@@ -235,17 +242,21 @@ window-rule {
     match app-id="kitty"
     open-maximized-to-edges true
 }
-// Panel systray MEGA/WARP: dropdown floating ringkas di kanan atas, dekat tray.
-// Ukuran mengikuti InfoDialog MEGAsync (402x564, radius 10) supaya tidak
-// melar/motong isi popup. Judul eksplisit menjaga jendela MEGA lain tetap tile.
+// Panel systray MEGA/WARP: dropdown floating dekat tray kanan atas, tanpa border fokus.
 window-rule {
-    match app-id="MEGAsync" title="^MEGAsync$"
+    match app-id=r#"(?i)^mega(sync|\.nz)?$"#
+    match app-id=r#"^nz\.co\.mega\."#
     open-floating true
-    default-column-width { fixed 402; }
-    default-window-height { fixed 564; }
-    default-floating-position x=8 y=8 relative-to="top-right"
+    default-floating-position x=0 y=5 relative-to="top-right"
     geometry-corner-radius 10
     clip-to-geometry true
+    draw-border-with-background false
+    border {
+        off
+    }
+    focus-ring {
+        off
+    }
 }
 window-rule {
     match app-id="warp-taskbar" title="^Cloudflare One Client$"
