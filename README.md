@@ -33,6 +33,9 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
   BlexMono Nerd Font text
 - Supporting: `~/.config/environment.d/90-dms.conf` and
   `~/.config/xdg-desktop-portal/niri-portals.conf`
+- ONLYOFFICE: `~/.local/share/onlyoffice/desktopeditors/data/settings.xml` —
+  keeps GPU disabled and enables the XDG desktop portal file dialog, so the
+  Save As file-type dropdown does not flicker on Wayland
 - systemd user overrides: `dms.service.d/override.conf` and
   `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`. The DMS
   override leaves the bar layer unset, so DMS settings own it. The main bar uses

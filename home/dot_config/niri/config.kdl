@@ -242,6 +242,12 @@ window-rule {
     match app-id="kitty"
     open-maximized-to-edges true
 }
+// ONLYOFFICE jalan sebagai X11 (xwayland-satellite 0.8.3 belum support
+// _NET_WM_STATE_MAXIMIZED_*), jadi tombol maximize-nya no-op: buka langsung max.
+window-rule {
+    match app-id="ONLYOFFICE"
+    open-maximized-to-edges true
+}
 // Panel systray MEGA/WARP: dropdown floating dekat tray kanan atas, tanpa border fokus.
 window-rule {
     match app-id=r#"(?i)^mega(sync|\.nz)?$"#
