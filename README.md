@@ -33,9 +33,10 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
   BlexMono Nerd Font text
 - Supporting: `~/.config/environment.d/90-dms.conf` and
   `~/.config/xdg-desktop-portal/niri-portals.conf`
-- ONLYOFFICE: `~/.local/share/onlyoffice/desktopeditors/data/settings.xml` —
-  keeps GPU disabled and enables the XDG desktop portal file dialog, so the
-  Save As file-type dropdown does not flicker on Wayland
+- ONLYOFFICE (ThinkPad-X280 only):
+  `~/.local/share/onlyoffice/desktopeditors/data/settings.xml` — keeps GPU
+  disabled and enables the XDG desktop portal file dialog, so the Save As
+  file-type dropdown does not flicker on Niri
 - systemd user overrides: `dms.service.d/override.conf` and
   `app-org.kde.kdeconnect.daemon@autostart.service.d/override.conf`. The DMS
   override leaves the bar layer unset, so DMS settings own it. The main bar uses
@@ -53,8 +54,9 @@ templates and data in `.chezmoidata/packages.yaml`, not separate branches.
 - `~/.local/share/dms-battery-threshold` (deprecated helper module, kept for
   reference; superseded by `dms-companion`)
 
-DMS/Niri files are host-gated to ThinkPad-X280, the only host running that
-session. Non-X280 hosts keep only the common desktop configuration.
+DMS/Niri files and the ONLYOFFICE portal setting are host-gated to
+ThinkPad-X280, the only host running that session. Non-X280 hosts keep only
+the common desktop configuration.
 
 Kitty follows DMS light/dark changes automatically on Kitty 0.47+ through
 `auto_reload_config`; no watcher service or helper script is needed. Generated
@@ -135,6 +137,7 @@ hosts get only the common configuration and no host-only packages/repos.
 | Prompted Chezmoi data | `myvps_ip` | `myvps_ip`, `sirojulanam_server_ip`, `sirojulanam_server_port` |
 | Zed config | managed | ignored (host-local) |
 | Niri + DMS stack | not applied | managed |
+| ONLYOFFICE portal settings | host-local | managed |
 
 Where each difference lives:
 
@@ -149,8 +152,8 @@ Where each difference lives:
 - `dot_config/mise/config.toml.tmpl` — host-specific tools and hooks.
 - `dot_config/private_fish/config.fish.tmpl` — Android SDK environment.
 - `private_dot_ssh/config.tmpl` — Sirojulanam SSH entries.
-- `.chezmoiignore` — Zed on X280, plus the Niri/DMS stack and DMS plugin
-  runtime tree excluded everywhere else.
+- `.chezmoiignore` — Zed on X280, plus the Niri/DMS stack, ONLYOFFICE
+  settings.xml, and DMS plugin runtime tree excluded everywhere else.
 
 ## Preview
 

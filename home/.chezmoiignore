@@ -37,6 +37,7 @@
 .local/share/dms-battery-threshold/
 .local/share/btrfs-assistant-root/
 .local/share/applications/btrfs-assistant.desktop
+.local/share/onlyoffice/desktopeditors/data/settings.xml
 {{ end }}
 
 # DMS plugins are installed by DMS. One local checkout carries an unpublished
